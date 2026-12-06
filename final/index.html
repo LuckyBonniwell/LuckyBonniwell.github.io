@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,19 +8,22 @@
 </head>
 <body>
 
-    <canvas id="matrix"></canvas>
+    <!-- Container for falling number columns -->
+    <div id="matrix"></div>
 
+    <!-- Game instructions -->
     <div id="instructions">
-        <h1>COLLECT THE NUMBER</h1>
-        <p>Click 10 adjacent columns to collect a phone number</p>
-        <p id="counter">0 / 10</p>
+        <h1>MATRIX</h1>
+        <p>Stop 10 consecutive columns to collect a phone number.</p>
+        <p id="progress">0 / 10</p>
     </div>
 
-    <div id="popup">
+    <!-- Phone number popup -->
+    <div id="popup" class="hidden">
         <div class="popup-content">
-            <h2>NUMBER COLLECTED</h2>
+            <h2>PHONE NUMBER COLLECTED</h2>
 
-            <p id="phoneNumber"></p>
+            <p id="phone-number"></p>
 
             <button id="restart">PLAY AGAIN</button>
         </div>

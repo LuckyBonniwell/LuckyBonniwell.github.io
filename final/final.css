@@ -1,4 +1,4 @@
-
+/* Global settings */
 * {
     margin: 0;
     padding: 0;
@@ -8,84 +8,172 @@
 body {
     background-color: black;
     color: #00ff41;
-    font-family: monospace;
+    font-family: "Courier New", monospace;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Full screen matrix container */
+#matrix {
+    position: absolute;
+    inset: 0;
+    display: flex;
     overflow: hidden;
 }
 
-canvas {
-    display: block;
-    width: 100vw;
-    height: 100vh;
-    cursor: crosshair;
+/* Individual columns */
+.column {
+    position: relative;
+    flex: 1;
+    min-width: 25px;
+    height: 100%;
+    overflow: hidden;
+    cursor: pointer;
 }
 
-/* Instructions */
+/* Falling stream of numbers */
+.stream {
+    position: absolute;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 
+    animation: fall 1s linear infinite;
+}
+
+/* Individual numbers */
+.number {
+    width: 100%;
+    height: 28px;
+    line-height: 28px;
+    text-align: center;
+    font-size: 22px;
+    color: #00ff41;
+    text-shadow: 0 0 8px #00ff41;
+    user-select: none;
+}
+
+/* Falling animation */
+@keyframes fall {
+    from {
+        transform: translateY(-100%);
+    }
+
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+/* Highlight columns when hovered over */
+.column:hover {
+    background-color: rgba(0, 255, 65, 0.08);
+}
+
+/* Stop a column from moving */
+.column.stopped .stream {
+    animation-play-state: paused;
+}
+
+/* Dim numbers in stopped columns */
+.column.stopped .number {
+    color: #005c18;
+    text-shadow: none;
+}
+
+/* Highlight the selected number */
+.column.stopped .number.selected {
+    color: white;
+    background-color: rgba(0, 255, 65, 0.3);
+    text-shadow:
+        0 0 5px white,
+        0 0 10px #00ff41,
+        0 0 20px #00ff41;
+    font-weight: bold;
+}
+
+/* Game instructions */
 #instructions {
     position: fixed;
     top: 20px;
-    left: 0;
-    width: 100%;
+    left: 50%;
+    transform: translateX(-50%);
     text-align: center;
+    z-index: 10;
     pointer-events: none;
-    text-shadow: 0 0 10px #00ff41;
+
+    background-color: rgba(0, 0, 0, 0.85);
+    border: 1px solid #00ff41;
+    padding: 15px 25px;
+    box-shadow: 0 0 15px #00ff4144;
 }
 
 #instructions h1 {
-    font-size: 28px;
-    letter-spacing: 5px;
+    font-size: 32px;
+    letter-spacing: 10px;
+    text-shadow: 0 0 15px #00ff41;
     margin-bottom: 10px;
 }
 
 #instructions p {
-    font-size: 16px;
-    margin-bottom: 8px;
+    font-size: 14px;
 }
 
-#counter {
+#progress {
+    margin-top: 10px;
     font-size: 24px !important;
+    font-weight: bold;
 }
 
 /* Popup background */
-
 #popup {
-    display: none;
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 100;
+
+    display: flex;
     justify-content: center;
     align-items: center;
+
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
 }
 
 /* Popup box */
-
 .popup-content {
-    background-color: #001408;
+    background-color: black;
     border: 2px solid #00ff41;
-    box-shadow: 0 0 30px #00ff41;
     padding: 40px;
+    max-width: 90%;
     text-align: center;
-    max-width: 95vw;
+
+    box-shadow:
+        0 0 20px #00ff41,
+        inset 0 0 20px #00ff4122;
 }
 
 .popup-content h2 {
-    letter-spacing: 4px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
 }
 
-#phoneNumber {
-    font-size: clamp(24px, 6vw, 40px);
-    margin: 30px 0;
+/* Collected phone number */
+#phone-number {
+    font-size: clamp(24px, 5vw, 48px);
+    color: white;
     text-shadow: 0 0 15px #00ff41;
+    margin-bottom: 30px;
 }
 
 /* Restart button */
-
 button {
     background-color: transparent;
     color: #00ff41;
     border: 2px solid #00ff41;
     padding: 12px 25px;
-    font-family: monospace;
+
+    font-family: inherit;
     font-size: 18px;
     cursor: pointer;
     transition: 0.2s;
@@ -95,4 +183,9 @@ button:hover {
     background-color: #00ff41;
     color: black;
     box-shadow: 0 0 20px #00ff41;
+}
+
+/* Hide the popup until the game is completed */
+#popup.hidden {
+    display: none;
 }
