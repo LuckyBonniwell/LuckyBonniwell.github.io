@@ -10,6 +10,16 @@ let columns = [];
 let gameOver = false;
 
 //I actually took this from my maze gen in p5
-function randomDigit() {
+function randomDigit() 
+{
     return Math.floor(Math.random() * 10);
+}
+
+function setup() 
+{
+
+}
+function draw() 
+{
+
 }
