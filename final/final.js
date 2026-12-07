@@ -7,7 +7,7 @@ let counter = document.getElementById("progress");
 let columns = [];
 let gameOver = false;
 let columnCount = 10;
-let rowCount = 2;
+let rowCount = 10;
 
 //single digit num
 function randomDigit()
@@ -36,7 +36,7 @@ function setup()
         let stream = document.createElement("div");
         stream.classList.add("stream");
 
-        let speed = 10 + Math.random() * 10;
+        let speed = 5 + Math.random() * 10;
 
         stream.style.animationDuration = speed + "s";
 
@@ -80,6 +80,20 @@ function setup()
 
             stream.appendChild(number);
         }
+        stream.addEventListener("animationiteration", function()
+        {
+        if (columnData.frozen || gameOver)
+        {
+            return;
+        }
+
+        let numbers = stream.querySelectorAll(".number");
+
+        for (let number of numbers)
+        {
+            number.textContent = randomDigit();
+        }
+});
         column.appendChild(stream);
         matrix.appendChild(column);
         columns.push(columnData);
@@ -123,9 +137,7 @@ function showPhoneNumber(numbers)
     gameOver = true;
     let digits = numbers.join("");
     let formattedNumber =
-        "(" + digits.slice(0, 3) + ") " +
-        digits.slice(3, 6) + "-" +
-        digits.slice(6, 10);
+        "(" + digits.slice(0, 3) + ") " + digits.slice(3, 6) + "-" + digits.slice(6, 10);
     phoneNumber.textContent = formattedNumber;
     setTimeout(function()
     {

@@ -47,14 +47,25 @@ body {
 .number {
     width: 100%;
     height: 28px;
-    line-height: 28px;
-    text-align: center;
+    min-height: 28px;
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     font-size: 22px;
     color: #00ff41;
     text-shadow: 0 0 8px #00ff41;
+
+    cursor: pointer;
     user-select: none;
 }
-
+.number:hover {
+    background-color: rgba(0, 255, 65, 0.25);
+    outline: 1px solid #00ff41;
+    color: white;
+}
 /* Falling animation */
 @keyframes fall {
     from {
