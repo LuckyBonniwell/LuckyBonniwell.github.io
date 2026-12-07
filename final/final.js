@@ -53,7 +53,6 @@ function setup()
         for (let j = 0; j < rowCount; j++)
         {
             let number = document.createElement("div");
-
             number.classList.add("number");
             number.textContent = randomDigit();
 
@@ -131,6 +130,25 @@ function checkWin()
 
     counter.textContent = longest.length + " / 10";
 }
+
+setInterval(function()
+{
+    if (gameOver) return;
+
+    for (let column of columns)
+    {
+        if (!column.frozen)
+        {
+            let numbers =
+                column.element.querySelectorAll(".number");
+
+            let index =
+                Math.floor(Math.random() * numbers.length);
+
+            numbers[index].style.opacity = 0.3 + Math.random() * 1;
+        }
+    }
+}, 100);
 
 function showPhoneNumber(numbers)
 {
